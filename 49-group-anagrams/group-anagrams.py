@@ -1,9 +1,6 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        from collections import defaultdict
-
-class Solution:
-    def groupAnagrams(self, strs):
+  
         groups = defaultdict(list)
 
         for word in strs:
