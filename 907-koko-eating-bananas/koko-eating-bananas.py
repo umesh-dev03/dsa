@@ -1,25 +1,30 @@
-import math
+from typing import List
 
 
 class Solution:
 
-  def minEatingSpeed(self, piles: list[int], hr: int) -> int:
-    l = 1
-    h = max(piles)
+  def minEatingSpeed(self, piles: List[int], h: int) -> int:
+    # Step A: Define the search space for possible speeds (k)
+    left = 1
+    right = max(piles)
 
-    while l <= h:
-      mid = (l + h) // 2
-      if self.calculate_speed(piles, mid) <= hr:
-        h = mid - 1
+    # Step C: Narrow down the search space until left and right meet
+    while left < right:
+      mid = left + (right - left) // 2
+
+      # Calculate total hours needed if Koko eats at speed `mid`
+      hours_needed = 0
+      for pile in piles:
+        # Ceiling division: rounds up pile / mid
+        hours_needed += (pile + mid - 1) // mid
+
+      # Step B: Check if `mid` is fast enough
+      if hours_needed <= h:
+        # `mid` works! Keep it as a candidate and search slower speeds
+        right = mid
       else:
-        l = mid + 1
+        # `mid` is too slow! Discard `mid` and search faster speeds
+        left = mid + 1
 
-   
-    return l
-
-  
-  def calculate_speed(self, nums: list[int], h: int) -> int:
-    total = 0
-    for i in range(len(nums)):
-      total += math.ceil(nums[i] / h)  
-    return total
+    # When left == right, we have found the minimum valid speed
+    return left
